@@ -1,0 +1,265 @@
+/* ========================================
+   Dashboard Layout — Sidebar + Main
+   ======================================== */
+
+/* ---------- Layout ---------- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 32px;
+  min-height: 100vh;
+  transition: margin-left 0.25s ease;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: #fff;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  z-index: 100;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  margin-bottom: 24px;
+}
+.sidebar__logo {
+  width: 40px; height: 40px; min-width: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gradient);
+  border-radius: var(--radius-md);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255,75,43,0.3);
+}
+.sidebar__logo svg { width: 24px; height: 24px; }
+
+.sidebar__brand-text {
+  font-size: 1.125rem; font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nav Links */
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.875rem; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s;
+  position: relative;
+}
+.sidebar__link:hover {
+  background: #f6f6f6;
+  color: var(--text-primary);
+}
+.sidebar__link--active {
+  background: rgba(255,75,92,0.08);
+  color: #ff4b5c;
+  font-weight: 600;
+}
+.sidebar__link--active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  width: 3px; height: 24px;
+  background: var(--gradient);
+  border-radius: 0 4px 4px 0;
+}
+.sidebar__link svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* Bottom section */
+.sidebar__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+.sidebar__avatar {
+  width: 36px; height: 36px; min-width: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--gradient);
+  color: #fff; font-weight: 700; font-size: 0.875rem;
+  box-shadow: 0 3px 10px rgba(255,75,43,0.25);
+}
+.sidebar__user-name {
+  font-size: 0.8125rem; font-weight: 600;
+  color: var(--text-primary);
+}
+.sidebar__user-role {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.sidebar__logout {
+  color: var(--danger) !important;
+}
+.sidebar__logout:hover {
+  background: rgba(239,68,68,0.08) !important;
+}
+
+/* ---------- Page Header ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.page-header h1 {
+  font-size: 1.75rem; font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.page-header p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s;
+  animation: slideUp 0.4s ease backwards;
+}
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.stat-card__icon {
+  width: 48px; height: 48px; min-width: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-md);
+}
+.stat-card__icon svg { width: 22px; height: 22px; }
+.stat-card__value {
+  font-size: 1.5rem; font-weight: 800;
+  color: var(--text-primary); line-height: 1.2;
+}
+.stat-card__label {
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* ---------- Chart Cards ---------- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.chart-card {
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s;
+}
+.chart-card:hover { box-shadow: var(--shadow-md); }
+
+.chart-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem; font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+.chart-card__title svg { width: 18px; height: 18px; }
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* ---------- Clickable Chart Titles (Drill-down Navigation) ---------- */
+.chart-card__title--link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: var(--radius-sm);
+  padding: 4px 0;
+}
+.chart-card__title--link:hover {
+  color: var(--primary-500);
+}
+.chart-card__arrow {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.25s ease;
+}
+.chart-card__title--link:hover .chart-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--primary-500);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .app-main { margin-left: 0; padding: 16px; }
+}

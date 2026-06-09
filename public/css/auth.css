@@ -1,0 +1,324 @@
+/* ========================================
+   Auth Page — Split Panel Sliding Design
+   (Sama persis dengan versi React)
+   ======================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 100%);
+}
+
+/* ---------- Main Container ---------- */
+.auth-container {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 520px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* ---------- Form Panels ---------- */
+.auth-form-panel {
+  position: absolute;
+  top: 0; height: 100%; width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s ease-in-out;
+}
+
+.auth-form-panel--signin { left: 0; z-index: 2; }
+.auth-form-panel--signup { left: 0; opacity: 0; z-index: 1; }
+
+/* When sign-up is active */
+.auth-container--signup-active .auth-form-panel--signin {
+  transform: translateX(100%); opacity: 0; z-index: 1;
+}
+.auth-container--signup-active .auth-form-panel--signup {
+  transform: translateX(100%); opacity: 1; z-index: 5;
+  animation: showPanel 0.6s;
+}
+
+@keyframes showPanel {
+  0%, 49.99% { opacity: 0; z-index: 1; }
+  50%, 100%  { opacity: 1; z-index: 5; }
+}
+
+/* ---------- Form Styling ---------- */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 40px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.auth-form__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.auth-form__subtitle {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 18px;
+}
+
+.auth-form__forgot {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.auth-form__forgot:hover { color: #ff4b5c; }
+
+/* ---------- Social Buttons ---------- */
+.auth-social {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.auth-social__btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 0.85rem; font-weight: 700;
+  color: #333; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.auth-social__btn:hover {
+  background: #f5f5f5; border-color: #bbb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ---------- Input Fields ---------- */
+.auth-field {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+.auth-field input, .auth-field select {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  background: #f6f6f6;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  outline: none;
+  transition: all 0.25s;
+}
+.auth-field input::placeholder { color: #aaa; }
+.auth-field input:focus, .auth-field select:focus {
+  border-color: #ff4b5c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255,75,92,0.08);
+}
+
+.auth-field__icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+  pointer-events: none;
+  z-index: 1;
+  width: 18px; height: 18px;
+}
+
+.auth-field__toggle {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: #bbb; cursor: pointer;
+  padding: 2px;
+  display: flex; align-items: center;
+}
+.auth-field__toggle:hover { color: #888; }
+
+/* ---------- Role Picker ---------- */
+.auth-role-picker {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.auth-role-picker__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 6px;
+  background: #f6f6f6;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 0.75rem; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  color: #999; cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.auth-role-picker__btn:hover {
+  background: #f0f0f0; color: #666; border-color: #ddd;
+}
+.auth-role-picker__btn--active {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 12px rgba(255,75,43,0.3);
+}
+
+/* ---------- Buttons ---------- */
+.auth-btn {
+  padding: 12px 48px;
+  border-radius: 25px;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.auth-btn--solid {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255,75,43,0.35);
+}
+.auth-btn--solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,75,43,0.45);
+}
+.auth-btn--solid:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.auth-btn--ghost {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 10px 44px;
+}
+.auth-btn--ghost:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+/* ---------- Spinner ---------- */
+.auth-spinner {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Overlay Container ---------- */
+.auth-overlay-container {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 50%; height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+  border-radius: 0 20px 20px 0;
+}
+.auth-container--signup-active .auth-overlay-container {
+  transform: translateX(-100%);
+  border-radius: 20px 0 0 20px;
+}
+
+/* ---------- Overlay ---------- */
+.auth-overlay {
+  position: relative;
+  width: 200%; height: 100%;
+  background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 50%, #ff6b6b 100%);
+  transform: translateX(-50%);
+  transition: transform 0.6s ease-in-out;
+}
+.auth-container--signup-active .auth-overlay {
+  transform: translateX(0);
+}
+
+/* ---------- Overlay Panels ---------- */
+.auth-overlay-panel {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%; height: 100%;
+  padding: 0 40px;
+  text-align: center;
+  transition: transform 0.6s ease-in-out;
+}
+.auth-overlay-panel h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.75rem; font-weight: 800;
+  color: #fff; margin-bottom: 16px;
+}
+.auth-overlay-panel p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 260px;
+}
+
+.auth-overlay-panel--left {
+  left: 0; transform: translateX(-20%);
+}
+.auth-container--signup-active .auth-overlay-panel--left {
+  transform: translateX(0);
+}
+
+.auth-overlay-panel--right {
+  right: 0; transform: translateX(0);
+}
+.auth-container--signup-active .auth-overlay-panel--right {
+  transform: translateX(20%);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .auth-container { max-width: 400px; min-height: auto; }
+  .auth-form-panel { position: relative; width: 100%; height: auto; padding: 40px 0; }
+  .auth-form-panel--signup { display: none; }
+  .auth-container--signup-active .auth-form-panel--signup { display: flex; transform: none; }
+  .auth-container--signup-active .auth-form-panel--signin { display: none; }
+  .auth-overlay-container {
+    position: relative; left: 0; width: 100%; height: auto;
+    padding: 32px 24px; border-radius: 0 0 20px 20px;
+  }
+  .auth-container--signup-active .auth-overlay-container {
+    transform: none; border-radius: 20px 20px 0 0; order: -1;
+  }
+  .auth-overlay { width: 100%; transform: none !important; }
+  .auth-overlay-panel { position: relative; width: 100%; }
+  .auth-overlay-panel--left { display: none; }
+  .auth-container--signup-active .auth-overlay-panel--left { display: flex; transform: none; }
+  .auth-container--signup-active .auth-overlay-panel--right { display: none; }
+}

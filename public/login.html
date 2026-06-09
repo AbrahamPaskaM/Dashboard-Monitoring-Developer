@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login ke MonitorApp — Dashboard Monitoring Produktivitas Tim">
+  <title>Login — MonitorApp</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body>
+
+  <div class="auth-page">
+    <div class="auth-container" id="auth-container">
+
+      <!-- ============ SIGN UP FORM (right panel) ============ -->
+      <div class="auth-form-panel auth-form-panel--signup">
+        <form class="auth-form" id="register-form">
+          <h1 class="auth-form__title">Create Account</h1>
+
+          <span class="auth-form__subtitle">Use your email for registration</span>
+
+          <!-- Name -->
+          <div class="auth-field">
+            <svg class="auth-field__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" placeholder="Name" id="reg-name" required>
+          </div>
+
+          <!-- Email -->
+          <div class="auth-field">
+            <svg class="auth-field__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <input type="email" placeholder="Email" id="reg-email" required>
+          </div>
+
+          <!-- Password -->
+          <div class="auth-field">
+            <svg class="auth-field__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" placeholder="Password" id="reg-password" required minlength="8">
+            <button type="button" class="auth-field__toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+
+
+
+          <button type="submit" class="auth-btn auth-btn--solid" id="register-submit">SIGN UP</button>
+        </form>
+      </div>
+
+      <!-- ============ SIGN IN FORM (left panel) ============ -->
+      <div class="auth-form-panel auth-form-panel--signin">
+        <form class="auth-form" id="login-form">
+          <h1 class="auth-form__title">Log in</h1>
+
+          <span class="auth-form__subtitle">Use your account to sign in</span>
+
+          <!-- Email -->
+          <div class="auth-field">
+            <svg class="auth-field__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <input type="email" placeholder="Email" id="login-email" required autofocus>
+          </div>
+
+          <!-- Password -->
+          <div class="auth-field">
+            <svg class="auth-field__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" placeholder="Password" id="login-password" required>
+            <button type="button" class="auth-field__toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <a href="#" class="auth-form__forgot">Forget password?</a>
+
+          <button type="submit" class="auth-btn auth-btn--solid" id="login-submit">LOG IN</button>
+        </form>
+      </div>
+
+      <!-- ============ OVERLAY CONTAINER ============ -->
+      <div class="auth-overlay-container">
+        <div class="auth-overlay">
+          <!-- Left overlay -->
+          <div class="auth-overlay-panel auth-overlay-panel--left">
+            <h1>Welcome Back!</h1>
+            <p>To keep connected with us please login with your personal info</p>
+            <button type="button" class="auth-btn auth-btn--ghost" id="goto-signin">LOG IN</button>
+          </div>
+          <!-- Right overlay -->
+          <div class="auth-overlay-panel auth-overlay-panel--right">
+            <h1>Hello, Friend!</h1>
+            <p>Enter your personal details and start journey with us</p>
+            <button type="button" class="auth-btn auth-btn--ghost" id="goto-signup">SIGN UP</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+
+</html>
